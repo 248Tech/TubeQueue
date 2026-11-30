@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/248Tech/TubeQueue/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/248Tech/TubeQueue?label=download"></a>
   <a href="https://github.com/248Tech/TubeQueue/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/248Tech/TubeQueue/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Python 3.9+, no dependencies" src="https://img.shields.io/badge/python-3.9%2B%20%C2%B7%20no%20deps-3776ab">
+  <img alt="Python 3.10+, no dependencies" src="https://img.shields.io/badge/python-3.10%2B%20%C2%B7%20no%20deps-3776ab">
   <img alt="Fire TV and Android TV" src="https://img.shields.io/badge/Fire%20TV%20%C2%B7%20Android%20TV-ADB-ff9900">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/248Tech/TubeQueue"></a>
   <a href="https://248tech.github.io/TubeQueue/"><img alt="Website" src="https://img.shields.io/badge/site-248tech.github.io%2FTubeQueue-1d9bf0"></a>
@@ -32,7 +32,7 @@ The Fire TV YouTube app can't be cast to from a desktop browser, and casting fro
 - **Knows when a video ends.** It reads the TV's media session (play state and position) and compares it with the video's length. It also notices when SmartTube autoplays something else or you stop playback.
 - **Back.** `back` replays the previous video, and you can repeat it to go further back.
 - **Plays in [SmartTube](https://github.com/yuliskov/SmartTube)** (ad-free YouTube client for Android TV) when installed, otherwise the official YouTube app.
-- **Runs anywhere Python does.** It needs Python 3.9+ and the standard library only, nothing to pip install. A Raspberry Pi keeps it on 24/7 with a systemd user service and no root.
+- **Runs anywhere Python does.** It needs Python 3.10+ and the standard library only, nothing to pip install. A Raspberry Pi keeps it on 24/7 with a systemd user service and no root.
 - **Finds the TV by itself** on your network (SSDP) and follows it if its IP changes.
 
 ## How it works

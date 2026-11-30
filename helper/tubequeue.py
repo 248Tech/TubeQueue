@@ -10,7 +10,7 @@ Videos sent while something is already playing are queued (see playqueue.py).
 
 Run:  python3 tubequeue.py        (Linux / Raspberry Pi; install.sh sets up a systemd user service)
       pythonw tubequeue.py        (Windows, no console; install.ps1 adds it to Startup)
-Config: config.json next to this file (see config.example.json). Stdlib only, Python 3.9+.
+Config: config.json next to this file (see config.example.json). Stdlib only, Python 3.10+.
 """
 
 from __future__ import annotations

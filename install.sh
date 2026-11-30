@@ -34,8 +34,8 @@ say() { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m %s\n' "$*"; }
 
 # --- requirements
-python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null \
-  || { echo "Python 3.9+ is required (sudo apt install python3)." >&2; exit 1; }
+python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null \
+  || { echo "Python 3.10+ is required (sudo apt install python3)." >&2; exit 1; }
 if ! command -v adb >/dev/null && [[ ! -x "$HOME/.local/bin/adb" ]]; then
   warn "adb not found. Install it with:  sudo apt install adb"
   warn "No sudo? Run:  $DIR/scripts/adb-no-root.sh   (Debian/Ubuntu/Raspberry Pi OS)"

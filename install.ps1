@@ -26,7 +26,7 @@ if (-not $pythonw) {
     $pythonw = Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python3*\pythonw.exe" -ErrorAction SilentlyContinue |
         Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
 }
-if (-not $pythonw) { throw 'pythonw.exe not found - install Python 3.9+ (winget install Python.Python.3.12).' }
+if (-not $pythonw) { throw 'pythonw.exe not found - install Python 3.10+ (winget install Python.Python.3.12).' }
 if (-not (Get-Command adb -ErrorAction SilentlyContinue) -and
     -not (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Google.PlatformTools*" -ErrorAction SilentlyContinue)) {
     Write-Warning 'adb not found. Install it with: winget install Google.PlatformTools'
