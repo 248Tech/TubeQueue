@@ -20,11 +20,13 @@ import json
 import logging
 import os
 import re
+import select
 import shutil
 import socket
 import subprocess
 import sys
 import threading
+import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -162,21 +164,40 @@ def discover_fire_tv(name_hint: str) -> str | None:
         "M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\n"
         "MX: 2\r\nST: urn:dial-multiscreen-org:service:dial:1\r\n\r\n"
     ).encode()
-    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
-    sock.settimeout(3)
-    locations: dict[str, str] = {}
+    # Search on every local IPv4 interface: with VPNs / virtual adapters (Tailscale, Hyper-V, WSL)
+    # the default multicast interface is often not the one the TV is on.
     try:
-        for _ in range(2):
-            sock.sendto(msg, ("239.255.255.250", 1900))
-        while True:
-            data, (addr, _port) = sock.recvfrom(4096)
-            m = re.search(rb"(?im)^location:\s*(\S+)", data)
-            if m:
-                locations.setdefault(addr, m.group(1).decode())
+        ips = {ai[4][0] for ai in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)}
     except OSError:
-        pass
+        ips = set()
+    socks = []
+    for ip in [None, *sorted(ips - {"127.0.0.1"})]:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
+        try:
+            if ip:
+                s.bind((ip, 0))
+                s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(ip))
+            for _ in range(2):
+                s.sendto(msg, ("239.255.255.250", 1900))
+            socks.append(s)
+        except OSError:
+            s.close()
+    locations: dict[str, str] = {}
+    deadline = time.monotonic() + 3
+    try:
+        while socks and (left := deadline - time.monotonic()) > 0:
+            ready, _, _ = select.select(socks, [], [], left)
+            for s in ready:
+                try:
+                    data, (addr, _port) = s.recvfrom(4096)
+                except OSError:
+                    continue
+                m = re.search(rb"(?im)^location:\s*(\S+)", data)
+                if m:
+                    locations.setdefault(addr, m.group(1).decode())
     finally:
-        sock.close()
+        for s in socks:
+            s.close()
     for addr, loc in locations.items():
         try:
             desc = urllib.request.urlopen(loc, timeout=3).read().decode("utf-8", "replace")
@@ -372,7 +393,8 @@ def main() -> None:
         log.info("port %s busy - helper already running?", port)
         return
     log.info("TubeQueue %s listening on http://%s:%s (TV %s)", __version__, host, port, cfg["tv_ip"] or "auto")
-    import playqueue  # local modules, next to this file
+    sys.path.insert(0, str(HERE))  # local modules, next to this file (also under python -I)
+    import playqueue
     import telegram_bot
 
     QUEUE = playqueue.PlayQueue(send_video, tv_state, play_previous)
