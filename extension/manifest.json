@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "TubeQueue – Send YouTube to Fire TV",
+  "short_name": "TubeQueue",
+  "version": "1.0.0",
+  "description": "Adds a Send to TV button to YouTube that opens the current video on your Fire TV (SmartTube) at the same timestamp.",
+  "homepage_url": "https://248tech.github.io/TubeQueue/",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Send this YouTube video to the TV (Alt+Shift+T)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "commands": {
+    "send-to-tv": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Send the current YouTube video to the TV"
+    }
+  }
+}

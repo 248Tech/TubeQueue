@@ -1,0 +1,10 @@
+{
+  "tv_ip": "",
+  "tv_name_hint": "Fire TV",
+  "app": "org.smarttube.stable",
+  "bind": "127.0.0.1",
+  "port": 8799,
+  "telegram_token": "",
+  "telegram_allowed_ids": [],
+  "telegram_max_age_s": 120
+}

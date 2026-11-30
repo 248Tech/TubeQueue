@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="TubeQueue logo">
+  <defs>
+    <linearGradient id="tq-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6f61"/>
+      <stop offset="1" stop-color="#ffb648"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tq-bg)"/>
+  <rect x="9" y="13" width="46" height="32" rx="6.5" fill="#1b1424"/>
+  <rect x="24" y="48.5" width="16" height="4.5" rx="2.25" fill="#1b1424"/>
+  <path d="M17.5 21.5v15l12-7.5z" fill="#fff"/>
+  <rect x="33" y="20.5" width="15" height="4" rx="2" fill="#fff"/>
+  <rect x="33" y="27" width="15" height="4" rx="2" fill="#fff" fill-opacity=".72"/>
+  <rect x="33" y="33.5" width="11" height="4" rx="2" fill="#fff" fill-opacity=".45"/>
+</svg>

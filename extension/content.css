@@ -1,0 +1,32 @@
+#tubequeue-btn {
+  padding: 10px;
+  opacity: 0.9;
+}
+#tubequeue-btn:hover {
+  opacity: 1;
+}
+
+#tubequeue-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%) translateY(20px);
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #0f0f0f;
+  color: #fff;
+  font: 500 14px/1.4 Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 2147483647;
+}
+#tubequeue-toast.tubequeue-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#tubequeue-toast.tubequeue-error {
+  background: #b3261e;
+}

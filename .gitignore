@@ -1,0 +1,8 @@
+# Local state (contains your Telegram token / TV address)
+helper/config.json
+helper/history.json
+helper/*.log
+__pycache__/
+*.pyc
+dist/
+.DS_Store

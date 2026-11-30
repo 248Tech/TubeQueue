@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TubeQueue options</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 16px 20px; min-width: 420px; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 4px 0 12px; opacity: .8; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .row { display: flex; gap: 8px; }
+  input { flex: 1; padding: 6px 8px; font: inherit; border-radius: 6px; border: 1px solid #8888; }
+  button { padding: 6px 12px; font: inherit; border-radius: 6px; border: 1px solid #8888; cursor: pointer; }
+  #msg { margin-top: 12px; min-height: 1.5em; white-space: pre-wrap; }
+  .ok { color: #1a7f37; } .err { color: #c62828; }
+  code { font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>TubeQueue helper address</h1>
+  <p>Where the helper runs: <code>http://127.0.0.1:8799</code> if it runs on this PC, or your
+     Raspberry Pi / server, e.g. <code>http://192.168.1.50:8799</code> (set <code>"bind": "0.0.0.0"</code> in its config.json).</p>
+  <label for="helper">Helper URL</label>
+  <div class="row">
+    <input id="helper" type="url" placeholder="http://127.0.0.1:8799" spellcheck="false">
+    <button id="save">Save &amp; test</button>
+  </div>
+  <div id="msg"></div>
+  <script src="options.js"></script>
+</body>
+</html>
