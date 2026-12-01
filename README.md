@@ -34,6 +34,7 @@ The Fire TV YouTube app can't be cast to from a desktop browser, and casting fro
 - **Plays in [SmartTube](https://github.com/yuliskov/SmartTube)** (ad-free YouTube client for Android TV) when installed, otherwise the official YouTube app.
 - **Runs anywhere Python does.** It needs Python 3.10+ and the standard library only, nothing to pip install. A Raspberry Pi keeps it on 24/7 with a systemd user service and no root.
 - **Finds the TV by itself** on your network (SSDP) and follows it if its IP changes.
+- **See the TV on your PC.** `tvscreen.py` mirrors the Fire TV's screen to a window with [scrcpy](https://github.com/Genymobile/scrcpy). Your keyboard and mouse work as the remote, and it can record to a file.
 
 ## How it works
 
@@ -119,6 +120,28 @@ Commands work with or without the `/`. When the queue advances on its own, the b
 
 The Chrome button always plays immediately, because a click is a deliberate "watch this now". Queued videos continue after it ends.
 
+## See the TV screen on your PC
+
+Mirror the Fire TV to a window on your computer. This works from any PC on your network, even when the helper runs on a Raspberry Pi, because the TV accepts several ADB connections at once.
+
+```powershell
+winget install Genymobile.scrcpy            # Debian / Pi: sudo apt install scrcpy · macOS: brew install scrcpy
+python helper/tvscreen.py                   # finds the TV and opens the window
+python helper/tvscreen.py --shortcut        # Windows: "Fire TV Screen" icon on the Desktop
+```
+
+| Option | |
+|---|---|
+| `--tv 192.168.1.40` | TV address. By default it uses `tv_ip` from `config.json`, or finds the TV on the network. |
+| `--view-only` | Watch only, with no input sent to the TV. |
+| `--record tv.mkv` | Also record to a file. |
+| `--bitrate 4M`, `--max-size 1280` | Lighter stream for weak Wi-Fi. |
+| `--audio` | Also try to forward sound. Fire OS usually refuses audio capture. |
+
+Unless `--view-only` is set, the window controls the TV. Arrow keys and Enter work as the D-pad, right-click is **Back**, and middle-click is **Home**.
+
+Apps with DRM (Netflix, Prime Video, Disney+) and HDMI inputs show up black, because Fire OS blocks capturing them. SmartTube and YouTube mirror fine.
+
 ## Configuration
 
 `helper/config.json` is created by the installers. See [`config.example.json`](helper/config.example.json).
@@ -159,10 +182,11 @@ The Chrome button always plays immediately, because a click is a deliberate "wat
 python -m unittest discover -s tests -v   # queue logic, link parsing, media-session parsing (no TV needed)
 ```
 
-The project has three Python files and no dependencies:
+The project is four Python files with no dependencies:
 - `helper/tubequeue.py`: HTTP API, ADB, history.
 - `helper/playqueue.py`: the queue and end-of-video detection.
 - `helper/telegram_bot.py`: the bot.
+- `helper/tvscreen.py`: screen mirroring launcher (wraps scrcpy).
 
 The extension is plain Manifest V3 JavaScript.
 

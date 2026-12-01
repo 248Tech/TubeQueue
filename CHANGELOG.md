@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **See the TV on your PC:** `helper/tvscreen.py` mirrors the Fire TV's screen to a window using [scrcpy](https://github.com/Genymobile/scrcpy). It finds the TV like the helper does, and the keyboard and mouse control the TV. Options: `--view-only`, `--record FILE`, `--bitrate`, `--max-size`, `--audio`, and `--shortcut` for a Windows Desktop icon. Works alongside a helper on a Raspberry Pi.
+
 ## 1.0.0 — 2026-11-30
 
 First public release.
